@@ -1,0 +1,15 @@
+name: C++17 Build & Run
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: g++ -std=c++17 -Wall -Wextra main.cpp -o main
+      - name: Run
+        run: ./main
